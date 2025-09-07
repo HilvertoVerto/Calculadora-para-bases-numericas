@@ -1,8 +1,7 @@
 #include "CalculadoraDecimal.h"
 #include <string>
 #include <algorithm>
-
-#include <iostream> //borrar
+#include <cmath>
 
 using namespace std;
 
@@ -28,3 +27,14 @@ bool CalculadoraDecimal::validarNumero(int numero){
 	if(contador == numeroStr.length()){ return true; }
 	else{ return false; }
 };
+
+int CalculadoraDecimal::convercionEntrada(int entrada){
+	std::string entradaStr = to_string(entrada);
+	int largo = entradaStr.length();
+	int resultado = 0;
+
+	for(int i = 1; i <= largo; i++){
+		resultado += ((entradaStr[largo - i] - '0') * pow(2, i-1));
+	}
+	return resultado;
+}

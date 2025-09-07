@@ -11,7 +11,7 @@ class Calculadora{
         int suma();
         int resta();
         virtual std::string convercionSalida() = 0;
-        //virtual std::string convercionEntrada() = 0;
+        virtual int convercionEntrada(int entrada) = 0;
         virtual bool validarNumero(int numero) = 0;  
 
         int getN1();
@@ -22,7 +22,6 @@ class Calculadora{
 
         int getResultado();
         void setResultado(int _resultado);
-
 };
 
 #endif

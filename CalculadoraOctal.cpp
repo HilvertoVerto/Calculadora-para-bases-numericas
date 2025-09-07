@@ -1,6 +1,7 @@
 #include "CalculadoraOctal.h"
 #include <string>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
@@ -31,3 +32,14 @@ bool CalculadoraOctal::validarNumero(int numero){
 	if(contador == numeroStr.length()){ return true; }
 	else{ return false; }
 };
+
+int CalculadoraOctal::convercionEntrada(int entrada){
+	std::string entradaStr = to_string(entrada);
+	int largo = entradaStr.length();
+	int resultado = 0;
+
+	for(int i = 1; i <= largo; i++){
+		resultado += ((entradaStr[largo - i] - '0') * pow(2, i-1));
+	}
+	return resultado;
+}
