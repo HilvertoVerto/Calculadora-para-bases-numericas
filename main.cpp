@@ -14,10 +14,10 @@ int main(){
 
 
    	while(true){
-		cout << "1. Decimal" << endl << "2. Binario" << endl << "3. Octal" << endl << ": ";
-   		if(cin >> x1 && x1 > 0 && x1 <=2){ break; }
+		cout << "1. Binario" << endl << "2. Octal" << endl << "3. Decimal" << endl << ": ";
+   		if(cin >> x1 && x1 > 0 && x1 <=3){ break; }
 		else{
-			cout << "Dato invalido";
+			cout << "Dato invalido" << endl;
 			system("clear");
 			cin.clear();
 			cin.ignore();
@@ -26,33 +26,32 @@ int main(){
 
 
 	if(x1 == 1){
-		calculadora = new CalculadoraDecimal();
-	}else if(x1 == 2){
 		calculadora = new CalculadoraBinario();
-	}else if(x1 == 3){
+	}else if(x1 == 2){
 		calculadora = new CalculadoraOctal();
+	}else if(x1 == 3){
+		calculadora = new CalculadoraDecimal();
 	}
-
+	system("clear");
 
 	while(true){
-		system("clear");
 			cout << "Numero 1: ";
 		if(cin >> x1 && calculadora->validarNumero(x1)){ break; }
 		else{
-				//system("clear");
+				system("clear");
 				cout << "Dato invalido" << endl;
 		}
 		cin.clear();
 		cin.ignore();
 	}
-
-	calculadora->setN1(calculadora->convercionEntrada(x1));
+	system("clear");
+	
 
    	while(true){
        	cout << "Numero 2: ";
        	if(cin >> x2 && calculadora->validarNumero(x2)){ break; }
 		else{
-			//system("clear");
+			system("clear");
 			cout << "Dato invalido" << endl;
 		}
 		cin.clear();
@@ -60,12 +59,12 @@ int main(){
    	}
 
 
-	
+	calculadora->setN1(calculadora->convercionEntrada(x1));
    	calculadora->setN2(calculadora->convercionEntrada(x2));
 
 
    	while(true){
-       	//system("clear");
+       	system("clear");
        	cout << "1. Suma (" << calculadora->getN1() << "+" << calculadora->getN2() << ")" << endl << "2. Resta (" << calculadora->getN1() << "-" << calculadora->getN2() << ")" << endl;
        	if(cin >> operacion && operacion > 0 && operacion <= 2){ break; }
    	}

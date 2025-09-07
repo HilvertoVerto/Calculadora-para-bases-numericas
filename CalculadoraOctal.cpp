@@ -7,11 +7,11 @@ using namespace std;
 
 std::string CalculadoraOctal::convercionSalida(){
 	if(resultado == 0){ return "0"; }
-	string digitos = "01";
+	string digitos = "01234567";
 	string numeroConvertido = "";
 	while(resultado > 0){
-		numeroConvertido += digitos[resultado % 2];
-		resultado /= 2;
+		numeroConvertido += digitos[resultado % 8];
+		resultado /= 8;
 	}
 	reverse(numeroConvertido.begin(), numeroConvertido.end());
 	return numeroConvertido;
@@ -39,7 +39,7 @@ int CalculadoraOctal::convercionEntrada(int entrada){
 	int resultado = 0;
 
 	for(int i = 1; i <= largo; i++){
-		resultado += ((entradaStr[largo - i] - '0') * pow(2, i-1));
+		resultado += ((entradaStr[largo - i] - '0') * pow(8, i-1));
 	}
 	return resultado;
 }
