@@ -6,6 +6,8 @@
 class CalculadoraBinario : public Calculadora{
 	public:
 		std::string convercionSalida() override;
+		//std::string convercionEntrada() override;
+		bool validarNumero(int numero) override;
 };
 
 #endif

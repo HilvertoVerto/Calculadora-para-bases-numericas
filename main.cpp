@@ -13,7 +13,6 @@ int main(){
 	system("clear");
 
    	while(true){
-			
 		cout << "1. Decimal" << endl << "2. Binario" << endl << "3. Octal" << endl << ": ";
    		if(cin >> x1 && x1 > 0 && x1 <=2){ break; }
 		else{
@@ -35,14 +34,16 @@ int main(){
 	while(true){
 	system("clear");
        	cout << "Numero 1: ";
-	if(cin >> x1){ break; }
+	if(cin >> x1 && calculadora->validarNumero(x1)){ break; }
+	cin.clear();
+	cin.ignore();
 	}
 
 	calculadora->setN1(x1);
    	while(true){
        	system("clear");
        	cout << "Numero 2: ";
-       	if(cin >> x2){ break; }
+       	if(cin >> x2 && calculadora->validarNumero(x2)){ break; }
    	}
    	calculadora->setN2(x2);
 
