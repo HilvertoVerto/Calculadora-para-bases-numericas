@@ -1,0 +1,61 @@
+#include "Calculadora.h"
+#include "CalculadoraBinario.h"
+#include "CalculadoraOctal.h"
+#include "CalculadoraDecimal.h"
+#include <iostream>
+#include <cstdlib>
+
+using namespace std;
+
+int main(){
+   	int x1, x2, operacion;
+	Calculadora* calculadora = nullptr;
+	system("clear");
+
+   	while(true){
+			
+		cout << "1. Decimal" << endl << "2. Binario" << endl << "3. Octal" << endl << ": ";
+   		if(cin >> x1 && x1 > 0 && x1 <=2){ break; }
+		else{
+			cout << "Dato invalido";
+			system("clear");
+			cin.clear();
+			cin.ignore();
+		}
+   	}
+
+	if(x1 == 1){
+		calculadora = new CalculadoraDecimal();
+	}else if(x1 == 2){
+		calculadora = new CalculadoraBinario();
+	}else if(x1 == 3){
+		calculadora = new CalculadoraOctal();
+	}
+
+	while(true){
+	system("clear");
+       	cout << "Numero 1: ";
+	if(cin >> x1){ break; }
+	}
+
+	calculadora->setN1(x1);
+   	while(true){
+       	system("clear");
+       	cout << "Numero 2: ";
+       	if(cin >> x2){ break; }
+   	}
+   	calculadora->setN2(x2);
+
+   	while(true){
+       	system("clear");
+       	cout << "1. Suma (" << calculadora->getN1() << "+" << calculadora->getN2() << ")" << endl << "2. Resta (" << calculadora->getN1() << "-" << calculadora->getN2() << ")" << endl;
+       	if(cin >> operacion && operacion > 0 && operacion <= 2){ break; }
+   	}
+   	if(operacion == 1){
+   		calculadora->setResultado(calculadora->suma());
+   	}else{
+   		calculadora->setResultado(calculadora->resta());
+   	}
+	system("clear");
+   	cout << calculadora->convercionSalida() << endl;
+}
