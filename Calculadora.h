@@ -4,15 +4,16 @@
 
 class Calculadora{
     protected:
-        int n1, n2, resultado;
+        int n1, n2, resultado, baseNumerica;
+        std::string numerosValidos;
     public:
         Calculadora();
         
         int suma();
         int resta();
-        virtual std::string convercionSalida() = 0;
-        virtual int convercionEntrada(int entrada) = 0;
-        virtual bool validarNumero(int numero) = 0;  
+        std::string convercionSalida();
+        int convercionEntrada(int entrada);
+        bool validarNumero(int numero);
 
         int getN1();
         void setN1(int _n1);

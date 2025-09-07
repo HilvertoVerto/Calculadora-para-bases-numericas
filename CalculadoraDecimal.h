@@ -5,9 +5,7 @@
 
 class CalculadoraDecimal : public Calculadora{
 	public:
-		std::string convercionSalida() override;
-		int convercionEntrada(int entrada) override;
-		bool validarNumero(int numero) override;
+		CalculadoraDecimal();
 };
 
 #endif
